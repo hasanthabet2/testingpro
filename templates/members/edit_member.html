@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Edit Member{% endblock %}
+{% block content %}
+<div class="form-card card mx-auto">
+    <div class="card-body p-4">
+        <p class="eyebrow">{{ member.member_id }}</p>
+        <h1 class="h3">Edit personal information</h1>
+        <p class="text-secondary">Membership changes are handled separately through renewal.</p>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button class="btn btn-warning" type="submit">Save changes</button>
+            <a class="btn btn-outline-light" href="{% url 'members:admin_member_detail' member.member_id %}">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end" aria-label="Filter members">
+            <div class="col-lg-5"><label for="{{ search_form.query.id_for_label }}" class="form-label">Search</label>{{ search_form.query }}</div>
+            <div class="col-md-3"><label for="{{ filter_form.plan.id_for_label }}" class="form-label">Plan</label>{{ filter_form.plan }}</div>
+            <div class="col-md-2"><label for="{{ filter_form.status.id_for_label }}" class="form-label">Status</label>{{ filter_form.status }}</div>
+            <div class="col-md-2 d-grid"><button class="btn btn-outline-warning" type="submit">Apply</button></div>
+        </form>
+    </div>
+</div>
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle mb-0">
+            <thead><tr><th>ID</th><th>Member</th><th>Plan</th><th>Status</th><th>Expires</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            {% for member in page_obj %}
+                <tr>
+                    <td class="fw-semibold">{{ member.member_id }}</td>
+                    <td><div>{{ member.full_name }}</div><small class="text-secondary">{{ member.email }}</small></td>
+                    <td>{% if member.display_membership %}{{ member.display_membership.plan.name }}{% else %}—{% endif %}</td>
+                    <td><span class="badge status-{{ member.membership_status }}">{{ member.membership_status|title }}</span></td>
+                    <td>{% if member.display_membership %}{{ member.display_membership.expiration_date }}{% else %}—{% endif %}</td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-light" href="{% url 'members:admin_member_detail' member.member_id %}">View</a>
+                        <a class="btn btn-sm btn-outline-warning" href="{% url 'memberships:admin_renew_membership' member.member_id %}">Renew</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="6" class="text-center text-secondary py-5">No members found.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="card-footer d-flex justify-content-between align-items-center" aria-label="Member directory pages">
+        {% if page_obj.has_previous %}<a href="?{% if page_query %}{{ page_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" class="btn btn-sm btn-outline-light">Previous</a>{% else %}<span></span>{% endif %}
+        <small>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</small>
+        {% if page_obj.has_next %}<a href="?{% if page_query %}{{ page_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}" class="btn btn-sm btn-outline-light">Next</a>{% else %}<span></span>{% endif %}
+    </nav>
+    {% endif %}
+</div>

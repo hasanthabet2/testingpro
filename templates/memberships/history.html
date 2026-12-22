@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Membership History{% endblock %}
+{% block content %}
+<div class="mb-4">
+    <p class="eyebrow mb-1">{{ member.member_id }}</p>
+    <h1>Membership history</h1>
+</div>
+
+{% include "memberships/_history_table.html" with records=page_obj %}
+
+{% if page_obj.paginator.num_pages > 1 %}
+    <nav class="d-flex justify-content-between align-items-center mt-3" aria-label="Membership history pages">
+        {% if page_obj.has_previous %}
+            <a class="btn btn-outline-light" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+        {% else %}
+            <span></span>
+        {% endif %}
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a class="btn btn-outline-light" href="?page={{ page_obj.next_page_number }}">Next</a>
+        {% else %}
+            <span></span>
+        {% endif %}
+    </nav>
+{% endif %}
+{% endblock %}

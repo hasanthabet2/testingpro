@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <p class="eyebrow mb-1">Administration</p>
+        <h1 class="mb-0">Dashboard</h1>
+    </div>
+    <a class="btn btn-warning" href="{% url 'members:admin_register_member' %}">+ Add member</a>
+</div>
+
+<div class="row g-3 mb-5">
+    <div class="col-md-4">
+        <div class="metric-card"><span>Total members</span><strong>{{ stats.total_members }}</strong></div>
+    </div>
+    <div class="col-md-4">
+        <div class="metric-card"><span>Active</span><strong class="text-success">{{ stats.active_memberships }}</strong></div>
+    </div>
+    <div class="col-md-4">
+        <div class="metric-card"><span>Expired</span><strong class="text-danger">{{ stats.expired_memberships }}</strong></div>
+    </div>
+</div>
+
+<section class="mb-5">
+    <h2 class="h4 mb-3">Expiring soon</h2>
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-dark mb-0 align-middle">
+                <thead><tr><th>Member</th><th>Expiration date</th><th>Remaining</th><th></th></tr></thead>
+                <tbody>
+                {% for member in expiring_soon %}
+                    <tr>
+                        <td>{{ member.full_name }} <small class="text-secondary">{{ member.member_id }}</small></td>
+                        <td>{{ member.display_membership.expiration_date }}</td>
+                        <td><span class="badge text-bg-warning">{{ member.remaining_days }} day{{ member.remaining_days|pluralize }}</span></td>
+                        <td class="text-end">
+                            <a href="{% url 'members:admin_member_detail' member.member_id %}" class="btn btn-sm btn-outline-light">View</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="4" class="text-secondary text-center py-4">No memberships expire in the next three days.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">Member directory</h2>
+</div>
+{% include "members/_member_directory.html" %}
+{% endblock %}

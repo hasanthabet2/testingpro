@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Register Member{% endblock %}
+{% block content %}
+<div class="form-card card mx-auto">
+    <div class="card-body p-4 p-lg-5">
+    {% if registration_complete %}
+        <p class="eyebrow">Registration complete</p>
+        <h1 class="h3">{{ member.full_name }}</h1>
+        <p class="text-secondary">
+            The account and membership were created immediately. Give this temporary
+            password to the member now; it will not be shown again.
+        </p>
+        <div class="password-box my-4">
+            <code data-temporary-password>{{ temporary_password }}</code>
+            <button type="button" class="btn btn-warning" data-copy-password>Copy password</button>
+        </div>
+        <p class="small text-secondary">
+            The member must change this 8-character temporary password after the first successful login.
+        </p>
+        <a class="btn btn-outline-light" href="{% url 'members:admin_member_detail' member.member_id %}">View member details</a>
+        <a class="btn btn-link link-warning" href="{% url 'members:admin_register_member' %}">Register another member</a>
+    {% else %}
+        <p class="eyebrow">Administration</p>
+        <h1 class="h3">Register new member</h1>
+        <p class="text-secondary">
+            Email is limited to 100 characters. Phone numbers must contain 10 digits
+            and start with 077, 078, or 079.
+        </p>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+                </div>
+            {% endfor %}
+            <button class="btn btn-warning" type="submit">Create member account</button>
+        </form>
+    {% endif %}
+    </div>
+</div>
+{% endblock %}

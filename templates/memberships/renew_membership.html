@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Renew Membership{% endblock %}
+{% block content %}
+<div class="form-card card mx-auto">
+    <div class="card-body p-4">
+        <p class="eyebrow">{{ member.member_id }}</p>
+        <h1 class="h3">Renew membership</h1>
+        {% if membership %}
+            <p class="text-secondary">
+                Current plan: {{ membership.plan.name }}, expiring {{ membership.expiration_date }}.
+                Active memberships are queued after the last scheduled period; expired memberships restart today.
+            </p>
+        {% endif %}
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="mb-3">
+                <label class="form-label" for="{{ form.plan.id_for_label }}">Membership plan</label>
+                {{ form.plan }}
+                {% for error in form.plan.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <button class="btn btn-warning" type="submit">Renew membership</button>
+            <a class="btn btn-outline-light" href="{% url 'members:admin_member_detail' member.member_id %}">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

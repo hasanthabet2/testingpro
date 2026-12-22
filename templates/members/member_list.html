@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Members{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div><p class="eyebrow mb-1">Administration</p><h1 class="mb-0">Members</h1></div>
+    <a class="btn btn-warning" href="{% url 'members:admin_register_member' %}">+ Add member</a>
+</div>
+{% include "members/_member_directory.html" %}
+{% endblock %}

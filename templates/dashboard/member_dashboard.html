@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<div class="mb-4">
+    <p class="eyebrow mb-1">Member dashboard</p>
+    <h1 class="mb-1">Welcome, {{ member.full_name }}</h1>
+    <p class="text-secondary">Member ID {{ member.member_id }}</p>
+</div>
+
+{% if membership %}
+    {% if remaining_days > 3 %}
+        <div class="alert notification-active"><strong>Membership active.</strong> You have {{ remaining_days }} days remaining.</div>
+    {% elif remaining_days > 0 %}
+        <div class="alert notification-warning"><strong>Membership expiring soon.</strong> Only {{ remaining_days }} day{{ remaining_days|pluralize }} remain.</div>
+    {% else %}
+        <div class="alert notification-expired"><strong>Membership expired.</strong> Please contact an administrator to renew.</div>
+    {% endif %}
+{% endif %}
+
+<div class="row g-4 mb-5">
+    <div class="col-lg-5">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h5">Personal information</h2>
+            <dl class="details-grid">
+                <dt>Name</dt><dd>{{ member.full_name }}</dd>
+                <dt>Email</dt><dd>{{ member.email }}</dd>
+                <dt>Phone</dt><dd>{{ member.phone_number }}</dd>
+                <dt>Age</dt><dd>{{ member.age }}</dd>
+            </dl>
+        </div></div>
+    </div>
+    <div class="col-lg-7">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h5">Current membership</h2>
+            {% if membership %}
+                <dl class="details-grid">
+                    <dt>Plan</dt><dd>{{ membership.plan.name }}</dd>
+                    <dt>Price</dt><dd>{{ membership.price }} JOD</dd>
+                    <dt>Start date</dt><dd>{{ membership.start_date }}</dd>
+                    <dt>Expiration date</dt><dd>{{ membership.expiration_date }}</dd>
+                    <dt>Remaining days</dt><dd>{{ remaining_days }}</dd>
+                    <dt>Status</dt><dd><span class="badge status-{{ status }}">{{ status|title }}</span></dd>
+                </dl>
+            {% else %}
+                <p class="text-secondary">No membership is available.</p>
+            {% endif %}
+        </div></div>
+    </div>
+</div>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="h4 mb-0">Membership history</h2>
+    <a class="btn btn-sm btn-outline-warning" href="{% url 'memberships:member_history' %}">Full history</a>
+</div>
+{% include "memberships/_history_table.html" with records=history %}
+{% endblock %}

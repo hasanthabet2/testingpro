@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Home | Iron Core Gym{% endblock %}
+{% block content %}
+<section class="hero text-center py-5">
+    <p class="eyebrow">Iron Core Gym</p>
+    <h1 class="display-4 fw-bold">Train hard. <span class="text-warning">Get results.</span></h1>
+    <p class="lead text-secondary mx-auto mb-4">
+        Strength training, cardio, group classes, and personal coaching in a
+        modern, fully equipped facility.
+    </p>
+    <a href="{% url 'accounts:login' %}" class="btn btn-warning btn-lg">Login</a>
+</section>
+
+<section class="row g-3 mt-3">
+    <div class="col-sm-6 col-lg-3">
+        <div class="metric-card"><strong>Free weights</strong><span>Strength zone</span></div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="metric-card"><strong>Cardio</strong><span>Treadmills and bikes</span></div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="metric-card"><strong>Classes</strong><span>HIIT, yoga, and spin</span></div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="metric-card"><strong>Coaching</strong><span>Certified trainers</span></div>
+    </div>
+</section>
+{% endblock %}
