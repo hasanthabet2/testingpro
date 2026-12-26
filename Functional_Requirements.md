@@ -1,5 +1,10 @@
 # Functional Requirements
 
+this requirements to manage members in the gym.
+
+
+
+
 SE430 · Iron Core Gym Membership Management System
 
 The 22 features below retain their agreed identifiers. Both roles use the same **Login** page. “Administrator” refers to a staff account with access to the application’s Admin Dashboard. Plan price changes require permission to edit membership plans in Django Admin.
