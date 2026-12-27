@@ -1,0 +1,11 @@
+[run]
+branch = True
+omit =
+    */migrations/*
+    */asgi.py
+    */wsgi.py
+    */__pycache__/*
+
+[report]
+show_missing = True
+skip_covered = False
